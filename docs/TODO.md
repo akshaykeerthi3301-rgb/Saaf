@@ -55,7 +55,7 @@ These were parked on purpose (CEO review decision D12):
 - [ ] Upgrade Sentry, the error-reporting tool, to its next major version. It clears 5 remaining moderate warnings that only affect the build, not the live site.
 
 ## Done recently
-- [x] "Check résumé" button in the jobs feed's filter row on phones and tablets (TASK-331), live (30 Nov)
+- [x] "Check résumé" button in the jobs feed's filter row at every screen size; the duplicate card in the right column removed (TASK-331), live (30 Nov)
 - [x] Résumé reader comparisons are now kept permanently (code live and database update 0056 applied, 30 Nov). See them with `npm run report:shadow`
 - [x] Search finds whole words, so "product" no longer finds "Production" (TASK-328); landing score shows its reason and the logo is one colour (TASK-327), live (30 Nov)
 - [x] Header logo and job titles big enough to tap on phones (TASK-327), live (30 Nov)
