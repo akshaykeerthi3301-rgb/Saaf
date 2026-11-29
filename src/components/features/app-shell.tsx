@@ -91,6 +91,8 @@ export function AppShell({
       <Link
         key={href}
         href={href}
+        // Full prefetch: the page is fetched while the link is on screen, so a click shows it at once (TASK-340).
+        prefetch
         title={label}
         onClick={() => setOpen(false)}
         aria-current={active ? 'page' : undefined}

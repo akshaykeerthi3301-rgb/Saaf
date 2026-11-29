@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
     "/start": ["./node_modules/@tesseract.js-data/eng/4.0.0/**", "./node_modules/tesseract.js/src/**", "./node_modules/tesseract.js-core/**"],
   },
   experimental: {
+    // Instant movement (TASK-340, founder 2026-11-30: "We need instant movement"). The client keeps a page it has
+    // visited or prefetched for 60 s, so Recommended ⇄ New and page ⇄ page do not wait on the server again. Mutations
+    // still refresh: every server action that changes data calls revalidatePath or router.refresh, which clears it.
+    staleTimes: { dynamic: 60, static: 300 },
     serverActions: {
       // Next's own default is 1MB. The client only blocks résumés over
       // MAX_RESUME_BYTES (src/lib/parse/constants.ts) — anything between the

@@ -394,7 +394,7 @@ export default async function TodayPage({
         { label: 'Applied', count: trackerCounts.applied, href: '/applications', active: false, wide: true },
       ].map((t) => (
         // Phone: two tabs and no counts — the bar shares its row with the menu button, the bell and the avatar.
-        <Link key={t.label} href={t.href} aria-current={t.active ? 'page' : undefined} className={`${tabLink(t.active)}${t.wide ? ' max-md:hidden' : ''}`}>
+        <Link key={t.label} href={t.href} prefetch aria-current={t.active ? 'page' : undefined} className={`${tabLink(t.active)}${t.wide ? ' max-md:hidden' : ''}`}>
           {t.label}
           <span className="rounded-full bg-secondary px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-muted-foreground max-sm:hidden">{t.count}</span>
         </Link>

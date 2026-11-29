@@ -1,6 +1,7 @@
 'use server'
 
 import { redirect } from 'next/navigation'
+import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 
 /**
@@ -25,5 +26,6 @@ export async function restartOnboarding(): Promise<void> {
     .eq('id', user.id)
 
   if (error) redirect('/profile?error=restart_failed')
+  revalidatePath('/', 'layout') // the old feed must not be shown from the 60 s page memory (TASK-340)
   redirect('/start')
 }

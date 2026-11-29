@@ -1,6 +1,7 @@
 'use server'
 
 import { z } from 'zod'
+import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { evaluateUser } from '@/lib/evaluate-user'
 import { resolveCity } from '@/lib/taxonomy/locations'
@@ -159,5 +160,7 @@ export async function confirmProfile(input: ConfirmInput) {
   }
 
   const { written } = await evaluateUser(user.id)
+  // The profile and its matches just changed: drop every remembered signed-in page (60 s page memory, TASK-340).
+  revalidatePath('/', 'layout')
   return { ok: true as const, resultsReady: written > 0 }
 }
