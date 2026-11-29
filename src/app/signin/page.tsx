@@ -121,7 +121,7 @@ export default function SignInPage() {
         className="absolute left-5 top-6 flex items-center gap-2.5 text-base font-semibold tracking-[-0.03em] text-primary sm:left-10 sm:top-8"
         aria-label="Jobinko home"
       >
-        <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
+        <span className="bg-brand text-brand-foreground flex size-8 items-center justify-center rounded-lg shadow-sm">
           <Sparkles className="size-4" />
         </span>
         Jobinko

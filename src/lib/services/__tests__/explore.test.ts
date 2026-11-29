@@ -64,8 +64,8 @@ describe('exploreIndex', () => {
     await exploreIndex('u1', parseFeedQuery('remote data analyst in Pune posted this week full-time excluding TCS'))
     expect(called('eq')).toContainEqual(['in_india', true])
     expect(called('is')).toContainEqual(['closed_at', null])
-    expect(called('or')).toContainEqual(['title.ilike.%data%,company_name.ilike.%data%'])
-    expect(called('or')).toContainEqual(['title.ilike.%analyst%,company_name.ilike.%analyst%'])
+    expect(called('or')).toContainEqual(['title.imatch."(^|[^[:alnum:]])datas?([^[:alnum:]]|$)",company_name.ilike.%data%'])
+    expect(called('or')).toContainEqual(['title.imatch."(^|[^[:alnum:]])analysts?([^[:alnum:]]|$)",company_name.ilike.%analyst%'])
     // The city carries the scorer's own spellings, joined into one OR group.
     expect(called('or').some(([f]) => String(f).includes('city.ilike.%pune%'))).toBe(true)
     expect(called('or')).toContainEqual([REMOTE_LOCATION])

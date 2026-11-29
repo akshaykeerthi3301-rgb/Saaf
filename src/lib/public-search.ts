@@ -24,6 +24,19 @@ export function searchTokens(raw: unknown): string[] {
     .slice(0, MAX_TOKENS)
 }
 
+/**
+ * One search word as a PostgREST `or()` clause: the TITLE must contain it as a whole word (a plural "s" allowed), the
+ * employer's name may contain it anywhere. Substring matching made "product" find "Production …" — 7 of 20 results
+ * for "product analyst" on 2026-11-29 (TASK-328). The boundary is "not a letter or digit" rather than Postgres's \m/\M
+ * because a token may end in + or # ("c++", "c#"), which are not word characters. Tokens hold only letters, digits,
+ * + and # (searchTokens), so escaping + is the only regex work; the value is double-quoted because the pattern holds
+ * PostgREST's reserved ( ) , : characters.
+ */
+export function wordClause(token: string): string {
+  const body = token.replace(/\+/g, '[+]')
+  return `title.imatch."(^|[^[:alnum:]])${body}s?([^[:alnum:]]|$)",company_name.ilike.%${token}%`
+}
+
 /** 1-based page, clamped to what the list allows. */
 export function cleanPage(raw: unknown): number {
   const n = Number.parseInt(typeof raw === 'string' ? raw : '', 10)

@@ -26,7 +26,7 @@ export function DocPage({
           className="flex items-center gap-2.5 text-sm font-semibold tracking-[-0.03em] text-primary"
           aria-label="Jobinko home"
         >
-          <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
+          <span className="bg-brand text-brand-foreground flex size-8 items-center justify-center rounded-lg shadow-sm">
             <Sparkles className="size-4" />
           </span>
           Jobinko

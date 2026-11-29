@@ -5,7 +5,7 @@ import { cultureTags, formatDescription, isEasyApply, titleSeniority, type JdBlo
 import { displayCity, displayEmployer } from '@/lib/display-names'
 import { findStatedPay, type StatedPay } from '@/lib/stated-pay'
 import { payFromRow, ROLE_FACT_COLUMNS, type RoleFactsRow } from '@/lib/role-facts'
-import { MAX_PAGE, PAGE_SIZE, searchTokens } from '@/lib/public-search'
+import { MAX_PAGE, PAGE_SIZE, searchTokens, wordClause } from '@/lib/public-search'
 import { cityPatterns, MIN_ROLES_TO_INDEX, roleSlug, rolePhrase, titleIsRole, citySlug } from '@/lib/seo-pages'
 import { ALL_ROLES } from '@/lib/taxonomy/roles'
 import { resolveCity, type City } from '@/lib/taxonomy/locations'
@@ -194,7 +194,7 @@ export async function searchPublicJobs(input: { q?: string; city?: string; page?
     .select('id, title, company_name, city, apply_url, posted_at, first_seen_at')
     .eq('in_india', true)
     .is('closed_at', null)
-  for (const t of searchTokens(input.q)) query = query.or(`title.ilike.%${t}%,company_name.ilike.%${t}%`)
+  for (const t of searchTokens(input.q)) query = query.or(wordClause(t))
   const city = searchTokens(input.city)
   if (city.length) query = query.ilike('city', `%${city.join(' ')}%`)
   const from = (page - 1) * PAGE_SIZE

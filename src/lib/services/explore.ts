@@ -7,6 +7,7 @@ import { REMOTE_LOCATION } from '@/lib/services/public-jobs'
 import { jobGist } from '@/lib/job-gist'
 import type { FeedView } from '@/lib/feed-query'
 import { chunk, mapLimit } from '@/lib/paging'
+import { wordClause } from '@/lib/public-search'
 
 /**
  * "Search all roles" (TASK-217): the whole index, read as the signed-in candidate (RLS: candidates read
@@ -58,7 +59,7 @@ export async function exploreIndex(userId: string, view: FeedView): Promise<Expl
   let q = supabase.from('roles').select(ROLE_COLUMNS, { count: 'exact' }).eq('in_india', true).is('closed_at', null)
   // Words: every word must be in the title or the employer's name (the public search's own rule; the tokens are
   // letters, digits, + and # only, so nothing typed can end the filter early).
-  for (const t of plan.tokens) q = q.or(`title.ilike.%${t}%,company_name.ilike.%${t}%`)
+  for (const t of plan.tokens) q = q.or(wordClause(t))
   if (plan.cityPatterns.length) q = q.or(plan.cityPatterns.map((p) => `city.ilike.%${p}%`).join(','))
   if (plan.remote) q = q.or(REMOTE_LOCATION)
   if (plan.postedDays !== null) q = q.gte('posted_at', new Date(Date.now() - plan.postedDays * 86_400_000).toISOString())

@@ -24,7 +24,7 @@ export default function Landing() {
 
       <header className="relative mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-5 py-6 sm:px-8">
         <Link href="/" className="flex items-center gap-2.5" aria-label="Jobinko home">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
+          <span className="bg-brand text-brand-foreground flex size-8 items-center justify-center rounded-lg shadow-sm">
             <Sparkles className="size-4" strokeWidth={2.2} />
           </span>
           <span className="text-base font-semibold tracking-[-0.03em]">Jobinko</span>
@@ -81,6 +81,8 @@ export default function Landing() {
           <div className="flex w-32 shrink-0 flex-col items-center justify-center gap-1.5 border-l border-border bg-secondary/40 p-4 sm:w-40">
             <ScoreRing score={86} size={64} stroke={5} />
             <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-score-high">Strong match</span>
+            {/* A score never appears without its reason (DESIGN.md), not even on the example (TASK-327). */}
+            <span className="text-center text-[11px] leading-4 text-muted-foreground">Your title and 4 years fit</span>
           </div>
         </div>
       </section>

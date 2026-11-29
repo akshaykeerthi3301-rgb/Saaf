@@ -25,7 +25,7 @@ describe('searchPublicJobs', () => {
     await searchPublicJobs({ q: 'Product Analyst', city: 'Pune' })
     expect(called('from')).toEqual([['roles']])
     expect(called('eq')).toContainEqual(['in_india', true])
-    expect(called('or')).toEqual([['title.ilike.%product%,company_name.ilike.%product%'], ['title.ilike.%analyst%,company_name.ilike.%analyst%']])
+    expect(called('or')).toEqual([['title.imatch."(^|[^[:alnum:]])products?([^[:alnum:]]|$)",company_name.ilike.%product%'], ['title.imatch."(^|[^[:alnum:]])analysts?([^[:alnum:]]|$)",company_name.ilike.%analyst%']])
     expect(called('ilike')).toEqual([['city', '%pune%']])
   })
   it('never returns a posting the employer has taken down', async () => {
@@ -34,7 +34,7 @@ describe('searchPublicJobs', () => {
   })
   it('never lets typed punctuation into a filter', async () => {
     await searchPublicJobs({ q: 'x),title.ilike.%,id.eq.1' })
-    for (const [filter] of called('or') as string[][]) expect(filter).toMatch(/^title\.ilike\.%[\p{L}\p{N}+#]+%,company_name\.ilike\.%[\p{L}\p{N}+#]+%$/u)
+    for (const [filter] of called('or') as string[][]) expect(filter).toMatch(/^title\.imatch\."\(\^\|\[\^\[:alnum:\]\]\)(?:[\p{L}\p{N}#]|\[\+\])+s\?\(\[\^\[:alnum:\]\]\|\$\)",company_name\.ilike\.%[\p{L}\p{N}+#]+%$/u)
   })
   it('is shallow: one page of twenty, a flag for more, and a hard stop at page three', async () => {
     h.rows = Array.from({ length: 21 }, (_, i) => row(i))
