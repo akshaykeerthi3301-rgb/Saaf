@@ -283,7 +283,9 @@
 @media (pointer: coarse) {
   button, [role='button'], [role='tab'], [role='menuitem'], summary, select,
   input:not([type='checkbox'], [type='radio'], [type='range'], [type='hidden']),
-  nav a {
+  nav a,
+  /* The header logo link on every page (TASK-327: measured 89×32 on a Pixel 5, 2026-11-29). */
+  a[aria-label='Jobinko home'] {
     min-height: 44px;
   }
   button, [role='button'], a[class*='rounded-'], a[class*='inline-flex'] {

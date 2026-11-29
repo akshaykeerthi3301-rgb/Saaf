@@ -16,7 +16,7 @@ export function PublicJobList({ rows }: { rows: PublicSearchRow[] }) {
         return (
           <li key={r.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-4 sm:px-5">
             <div className="min-w-0 flex-1">
-              <Link href={`/jobs/${r.id}`} className="block text-base font-semibold leading-snug tracking-[-0.02em] text-primary hover:underline">{r.title}</Link>
+              <Link href={`/jobs/${r.id}`} className="block text-base font-semibold leading-snug tracking-[-0.02em] text-primary hover:underline pointer-coarse:-my-3 pointer-coarse:py-3">{r.title}</Link>
               <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
                 <span className="font-medium text-primary/90">{r.company}</span>
                 {r.city ? <span className="inline-flex items-center gap-1"><MapPin className="size-3" aria-hidden="true" />{r.city}</span> : null}
