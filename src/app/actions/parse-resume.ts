@@ -12,7 +12,8 @@ import { MAX_RESUME_BYTES, TOO_LARGE_MESSAGE } from '@/lib/parse/constants'
 import { createClient } from '@/lib/supabase/server'
 import { checkRateLimit } from '@/lib/rate-limit'
 import { parseResume as parseWithEngine, type EngineOptions } from '@/lib/parse/engine'
-import { engineMode, engineWarnings, overlay, shadowLogLine } from '@/lib/parse/engine-bridge'
+import { engineMode, engineWarnings, overlay, shadowLogLine, shadowRecord } from '@/lib/parse/engine-bridge'
+import { recordShadowRead } from '@/lib/services/resume-shadow'
 import type { ParsedResume } from '@/lib/types/parsed-resume'
 
 const ACCEPTED = {
@@ -159,7 +160,9 @@ export async function parseResume(formData: FormData): Promise<ParseResumeRespon
       const t0 = Date.now()
       engine ??= await tryEngine(buffer, { ocr: 'never' }) // OCR only to rescue a file with no text, never to second-guess one that has it
       if (engine) {
-        console.info(shadowLogLine(read.fields, engine, Date.now() - t0))
+        const ms = Date.now() - t0
+        console.info(shadowLogLine(read.fields, engine, ms))
+        await recordShadowRead(shadowRecord(read.fields, engine, ms)) // kept, not just logged (TASK-329); never throws
         const notes = engineWarnings(engine)
         if (mode === 'primary') read = { fields: overlay(read.fields, engine), warnings: [...read.warnings, ...notes] }
         else if (rescuedByOcr) read = { ...read, warnings: [...read.warnings, ...notes.filter((n) => /text recognition/.test(n))] }

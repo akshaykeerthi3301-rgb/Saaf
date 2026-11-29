@@ -11,7 +11,9 @@ import type { ParsedResume } from '@/lib/types/parsed-resume'
  *            logged, ever: verdicts and enums only. In every mode a scan with no text layer is read by local OCR, because
  *            the alternative is a dead end.
  *   primary  the engine's title, employer, years and city replace the old reader's where it found them.
- * Flip `shadow` → `primary` only after the shadow log shows the two agreeing where the old one was right.
+ * Each comparison is also KEPT (table resume_engine_shadow, migration 0056; `npm run report:shadow`), because Vercel's
+ * logs expire. Those counts show coverage (where the engine fills a gap); they cannot say which reader was RIGHT —
+ * that needs résumés with known answers (TASK-329). Flip `shadow` → `primary` only on that labelled comparison.
  */
 export type EngineMode = 'off' | 'shadow' | 'primary'
 
@@ -68,10 +70,22 @@ export function compareReads(old: ParsedFields, p: ParsedResume): Record<'title'
   }
 }
 
-/** The one log line. Enums, booleans and numbers only — safe to ship to a log drain. */
-export function shadowLogLine(old: ParsedFields, p: ParsedResume, ms: number): string {
-  return JSON.stringify({
-    event: 'resume_engine_shadow',
+/** The one comparison, as data. Enums, booleans and numbers only — safe to ship to a log drain or to keep (0056). */
+export type ShadowRecord = {
+  parser: string
+  ms: number
+  source: ParsedResume['meta']['text_source']
+  ocr: boolean
+  columns: ParsedResume['meta']['layout_columns']
+  basis: ParsedResume['derived']['total_experience_basis']
+  roles: number
+  internships: number
+  flags: ParsedResume['derived']['flags']
+  verdict: ReturnType<typeof compareReads>
+}
+
+export function shadowRecord(old: ParsedFields, p: ParsedResume, ms: number): ShadowRecord {
+  return {
     parser: p.meta.parser_version,
     ms,
     source: p.meta.text_source,
@@ -82,7 +96,12 @@ export function shadowLogLine(old: ParsedFields, p: ParsedResume, ms: number): s
     internships: p.internships.length,
     flags: p.derived.flags,
     verdict: compareReads(old, p),
-  })
+  }
+}
+
+/** The one log line. */
+export function shadowLogLine(old: ParsedFields, p: ParsedResume, ms: number): string {
+  return JSON.stringify({ event: 'resume_engine_shadow', ...shadowRecord(old, p, ms) })
 }
 
 /** Engine values win where it found one; the old reader's stand everywhere else. */

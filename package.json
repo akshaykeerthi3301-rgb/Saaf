@@ -35,7 +35,8 @@
     "backfill:posted-dates": "tsx --env-file=.env.local scripts/backfill-posted-dates.ts",
     "audit:fixtures": "tsx scripts/make-scanned-fixtures.ts",
     "audit:parse": "tsx --env-file-if-exists=.env.local scripts/run-audit.ts",
-    "bench:stress": "tsx bench/make-stress.ts"
+    "bench:stress": "tsx bench/make-stress.ts",
+    "report:shadow": "tsx --env-file=.env.local scripts/shadow-report.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",

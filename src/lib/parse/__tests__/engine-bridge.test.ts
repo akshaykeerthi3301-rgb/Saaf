@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { compareReads, engineFields, engineMode, engineWarnings, overlay, shadowLogLine } from '../engine-bridge'
+import { compareReads, engineFields, engineMode, engineWarnings, overlay, shadowLogLine, shadowRecord } from '../engine-bridge'
 import type { ParsedResume } from '@/lib/types/parsed-resume'
 
 const base = (over: Partial<ParsedResume['derived']> = {}, meta: Partial<ParsedResume['meta']> = {}): ParsedResume =>
@@ -43,6 +43,17 @@ describe('compareReads / shadowLogLine', () => {
     const line = shadowLogLine({ currentTitle: 'Secret Title', employer: 'Secret Employer' }, p, 12)
     expect(line).not.toMatch(/Secret|Zeta|Pune/)
     expect(JSON.parse(line)).toMatchObject({ event: 'resume_engine_shadow', ms: 12 })
+  })
+
+  it('keeps exactly what it logs, and no résumé values (the stored row, TASK-329)', () => {
+    const p = base()
+    const old = { currentTitle: 'Secret Title', employer: 'Secret Employer', city: 'Secret City' }
+    const rec = shadowRecord(old, p, 7)
+    expect(JSON.stringify(rec)).not.toMatch(/Secret|Zeta|Pune|Product Manager/)
+    expect(Object.keys(rec).sort()).toEqual(['basis', 'columns', 'flags', 'internships', 'ms', 'ocr', 'parser', 'roles', 'source', 'verdict'])
+    const { event, ...logged } = JSON.parse(shadowLogLine(old, p, 7))
+    expect(event).toBe('resume_engine_shadow')
+    expect(logged).toEqual(JSON.parse(JSON.stringify(rec)))
   })
 })
 
