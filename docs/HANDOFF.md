@@ -2,6 +2,12 @@
 
 ---
 
+## ✅ 2026-11-30 — saved searches reachable on every screen (TASK-330) is LIVE, `dpl_7ZvY2HvuEyCDA9VgV8m3GZGmH8GY`
+
+The Searches button now sits in the filter row on the jobs feed at every width, with Undo on delete. **Yours:** open the feed signed in on your phone once and tap Searches; push `main` to GitHub and GitLab.
+
+---
+
 ## 🔶 2026-11-30 — paid plan: your test, before any code
 
 Decided in `/plan-ceo-review`: test whether people will pay with a ₹299 founding-member pre-order (Razorpay Payment Link, full refund if the plan never launches), not by building checkout. Only you can do these, in order:
