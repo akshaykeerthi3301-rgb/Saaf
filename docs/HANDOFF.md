@@ -2,6 +2,12 @@
 
 ---
 
+## 🔶 2026-11-29 — the Searches menu fix (TASK-321) is merged into `main`, NOT deployed
+
+Checked on the local site only. Goes live with the next deploy.
+
+---
+
 ## ✅ 2026-11-29 — security updates LIVE (`dpl_7ZLQXGtSqxbJWhWS1xu72fs5cQbB`); ~~needed on the live site~~
 
 The library the website is built on (Next.js 16.3.8) has a critical published security hole, fixed in 16.4.6. Whether jobinko.in can actually be attacked through it was **not tested**. Fixing it means updating three libraries, retesting and redeploying (TASK-326). **Update built and tested 2026-11-29 on branch `security-deps-2026-11-29`** (all checks pass, local site works); ~~not live until you say deploy~~ **deployed at the founder's word ("Yes, deploy it") and checked on jobinko.in.** `main` is ahead of GitHub and GitLab by this commit; push is yours. Also yours: try one scanned-PDF résumé upload on the live site (asked for since 2026-10-15, still never done). Full reports: `docs/gstack-runs/2026-11-29/`.

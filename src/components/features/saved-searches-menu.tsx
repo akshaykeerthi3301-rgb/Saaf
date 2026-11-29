@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, useTransition } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { Check, ChevronDown, Layers, Loader2, X } from 'lucide-react'
 import { removeSearch, saveSearch, switchSearch } from '@/app/actions/saved-searches'
@@ -22,6 +22,18 @@ export function SavedSearchesMenu({
   const [busy, setBusy] = useState<string>()
   const [pending, start] = useTransition()
   const box = useRef<HTMLDivElement>(null)
+  const menu = useRef<HTMLDivElement>(null)
+
+  // Opens from the button's left edge — the one edge guaranteed to be on screen, because the
+  // button is — then slides left by however far the menu would run past the right edge. It was
+  // right-anchored: when the controls row wrapped (or on a phone) the 119 px button sat at the
+  // left of the column and the 288 px menu hung ~170 px off it, under the sidebar (2026-10-08).
+  useLayoutEffect(() => {
+    const m = menu.current
+    if (!m) return
+    const over = m.getBoundingClientRect().right - (document.documentElement.clientWidth - 8)
+    if (over > 0) m.style.transform = `translateX(${-over}px)`
+  }, [open])
 
   useEffect(() => {
     if (!open) return
@@ -55,7 +67,7 @@ export function SavedSearchesMenu({
         <ChevronDown className={`size-3.5 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
       {open ? (
-        <div role="menu" className="absolute right-0 z-30 mt-1.5 w-72 rounded-xl border border-border bg-popover p-2 shadow-lg">
+        <div ref={menu} role="menu" className="absolute left-0 z-30 mt-1.5 w-72 rounded-xl border border-border bg-popover p-2 shadow-lg">
           {!stored ? (
             <p className="p-2 text-xs leading-5 text-muted-foreground">Saved searches need a database update (0037) that has not been applied yet.</p>
           ) : (
