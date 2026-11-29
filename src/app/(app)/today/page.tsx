@@ -259,16 +259,20 @@ export default async function TodayPage({
    * feed only renders below 10 strong matches. The match count only at the
    * cap. All independent, so they run together.
    */
-  const [{ cards }, matched, tracked, reposts, providerFacts, floors] = await Promise.all([
-    readCards(user.id, arranged.flatMap((s) => s.visible), { requirements: false }),
+  // Who the candidate knows at each visible company (their own LinkedIn export, 0031) needs only the cards' employers,
+  // so it starts the moment the cards arrive instead of after every read below (~90 ms off the page, 2026-11-30).
+  const cardsAndKnown = readCards(user.id, arranged.flatMap((s) => s.visible), { requirements: false }).then(async (read) => ({
+    ...read,
+    knownAt: await connectionsByCompany(user.id, [...read.cards.values()].map((c) => normaliseCompany(displayEmployer(c.roles?.company_name)))),
+  }))
+  const [{ cards, knownAt }, matched, tracked, reposts, providerFacts, floors] = await Promise.all([
+    cardsAndKnown,
     capSearch ? countMatchingRoles(capSearch.searches, capSearch.adjacent) : Promise.resolve(null),
     readTrackedStatuses(arranged.flatMap((s) => s.visible).map((r) => r.role_id)),
     readReposts(arranged.flatMap((s) => s.visible).map((r) => r.role_id)),
     readRoleFacts(arranged.flatMap((s) => s.visible).map((r) => r.role_id)),
     readExperienceFloors(arranged.flatMap((s) => s.visible).map((r) => r.role_id)),
   ])
-  // Who the candidate knows at each visible company (their own LinkedIn export, 0031).
-  const knownAt = await connectionsByCompany(user.id, [...cards.values()].map((c) => normaliseCompany(displayEmployer(c.roles?.company_name))))
   const holding = holdingLine(allRows.length, MAX_ROLES_PER_CANDIDATE, matched)
   // At the cap the list is the top of a larger set, and the tab must not call
   // it "All" two lines above a sentence saying it is not (QA-05's lesson).

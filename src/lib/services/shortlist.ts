@@ -1,6 +1,7 @@
 import { jobGist } from '@/lib/job-gist'
 import { findStatedPay } from '@/lib/stated-pay'
 import { createClient } from '@/lib/supabase/server'
+import { countIndexedRoles } from '@/lib/services/indexed-count'
 import { experienceFloor } from '@/gates/evaluate'
 import { CONFIDENCE_THRESHOLD, type TypedRequirement } from '@/gates/types'
 import type { ScoreBreakdown } from '@/match/score'
@@ -93,7 +94,8 @@ export async function readShortlist(userId: string): Promise<Shortlist> {
         .range(from, to)
       return { data: r.data as unknown as ThinRow[] | null, error: r.error, count: r.count }
     }).then((data) => ({ data, failed: false }), () => ({ data: [] as ThinRow[], failed: true })),
-    supabase.from('roles').select('id', { count: 'exact', head: true }).eq('in_india', true).is('closed_at', null),
+    // Cached 15 min, shared (indexed-count.ts): the exact count cost ~0.5 s per load. A failure shows 0, as before.
+    countIndexedRoles().catch(() => 0),
     // Insert-once, survives gate_results being deleted and recreated by the
     // sweep in evaluate-user.ts. See supabase/migrations/0007_role_first_shown.sql.
     pageAllParallel<{ role_id: string; first_shown_at: string }>(async (from, to, withCount) => {
@@ -110,7 +112,7 @@ export async function readShortlist(userId: string): Promise<Shortlist> {
       score_breakdown: { location: r.location ?? undefined, experience: r.experience ?? undefined },
     })),
     failed: results.failed,
-    indexed: indexed.count ?? 0,
+    indexed,
     firstShownAt: new Map(firstShown.map((r) => [r.role_id, r.first_shown_at])),
     postedAt: new Map(results.data.flatMap((r) => (r.roles?.posted_at ? [[r.role_id, r.roles.posted_at] as [string, string]] : []))),
   }
