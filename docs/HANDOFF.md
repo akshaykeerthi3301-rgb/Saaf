@@ -2,6 +2,20 @@
 
 ---
 
+## 🔴 2026-11-29 — security updates needed on the live site (found by the gstack pass)
+
+The library the website is built on (Next.js 16.3.8) has a critical published security hole, fixed in 16.4.6. Whether jobinko.in can actually be attacked through it was **not tested**. Fixing it means updating three libraries, retesting and redeploying (TASK-326). **Update built and tested 2026-11-29 on branch `security-deps-2026-11-29`** (all checks pass, local site works); **not live until you say deploy.** Also yours: try one scanned-PDF résumé upload on the live site (asked for since 2026-10-15, still never done). Full reports: `docs/gstack-runs/2026-11-29/`.
+
+---
+
+## 🔶 2026-11-29 — gstack installed on this Mac (tooling, nothing deployed)
+
+Live on this machine: gstack's skills and its four automatic hooks, in every Claude Code project. Nothing about jobinko.in changed. Only you can do these, and both are optional:
+- **Update Apple's Command Line Tools** (`sudo xcode-select --install`, needs your password). Homebrew refuses to install packages until you do; Bun was installed another way.
+- **Undo it if it gets in the way:** `~/.claude/skills/gstack/bin/gstack-uninstall`, or turn off one hook with `gstack-config set skill_routing off`.
+
+---
+
 ## ✅ 2026-11-10 14:03 IST — the UI makeover is LIVE on jobinko.in
 
 Deployed at your word, `dpl_EYUbu8UuBRMJ4RsdupFJe4hd9hUr`. Checked on the live

@@ -3729,3 +3729,15 @@ read back as the new values and `<html>` carries no `dark` class.
 **Unverified on production:** every signed-in screen (the feed, tracker, profile,
 studios) — they were checked on the local server only — and the dark theme.
 Not pushed to GitHub or GitLab: `main` on this machine is ahead of both remotes.
+
+### Stage CC — gstack installed as machine tooling (2026-11-29)
+
+The founder asked to install garrytan/gstack "for Jobinko". It installs into the global `~/.claude`, not into the repo, so it affects every project on this Mac. Two decisions:
+
+- **Full install with the always-on hooks** (founder's choice; the recommendation was skills-only, to keep the 2026-11-19 trim). The hooks add a small Bun process on every prompt, every Bash call and every Stop. `gstack-config set <skill_routing|skill_contracts|destructive_guard> off` turns one off. Backup: `~/.claude/backups/pre-gstack-2026-11-29/settings.json`.
+- **The README's "never use claude-in-chrome" CLAUDE.md rule was not applied.** This repo's verification standard (open the page, often in the founder's signed-in Chrome) depends on those tools. gstack's `/browse` drives its own Chromium and cannot see the founder's sign-ins unless `/setup-browser-cookies` imports them.
+
+Measured, from gstack's own README: in its November 2026 test of 100 bugs, Opus 5.5 fixed 58 with gstack and 61 of 99 without it. Treat gstack as a set of workflows (reviews, QA, shipping), not as a way to get better code.
+
+**Same day, the first gstack pass (TASK-325), measured 2026-11-29:** the public site loads clean (14 pages, 0 console errors, 111 internal links OK) and the dark theme passes on 7 public pages, which closes part of Stage CB's "dark theme unverified" (signed-in screens are still unverified). Three corrections to the records: ~~`resume-engine` not deployed~~ it has been part of `main` since 2026-10-15 (0 commits ahead); ~~`main` not pushed to GitHub~~ `origin/main` == `main` (GitLab is 131 commits behind); and the legacy `supabase.from()` sites in `src/app/` grew ~~22~~ → 25, against CLAUDE.md's "do not add a 23rd". New risk: `npm audit` lists next 16.3.8 as critical (fixed in 16.4.6) → TASK-326.
+
