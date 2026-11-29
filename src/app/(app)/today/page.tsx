@@ -345,18 +345,13 @@ export default async function TodayPage({
   const pillParams = (Object.keys(pills) as (keyof typeof pills)[]).filter((k) => pills[k])
   const pillQuery = pillParams.map((k) => `&${k}=1`).join('') + textParams.map(([k, v]) => `&${k}=${encodeURIComponent(v)}`).join('')
 
-  /* The right column while browsing — quiet, as in the reference product: who is signed in, the saved searches, and
-     the one extra this product has, the résumé check. (It used to carry market statistics, three promises and a
-     coverage table: the founder's verdict was "cluttered".) */
+  /* The right column while browsing — quiet, as in the reference product: who is signed in and the one extra this
+     product has, the résumé check. (It used to carry market statistics, three promises and a coverage table: the
+     founder's verdict was "cluttered".) Saved searches moved to the filter row (TASK-330): this column is hidden
+     below 1280 px and replaced by the AI tools whenever a job is open, so the menu was unreachable for most people. */
   const sidebar = (
     <div className="space-y-7">
       <ProfileChip />
-      <section aria-label="Saved searches">
-        <h2 className="text-base font-semibold tracking-[-0.02em] text-primary">Your saved searches</h2>
-        <div className="mt-3">
-          <SavedSearchesMenu searches={savedSearches.searches} current={savedSearches.current} stored={savedSearches.stored} />
-        </div>
-      </section>
       <Link href="/tools/ats-checker" className="group block rounded-2xl border border-border bg-card p-4 transition hover:-translate-y-0.5 hover:border-foreground/30">
         <span className="flex items-center gap-2 text-sm font-semibold text-primary"><FileSearch className="size-4" />Check your résumé<ChevronRight className="ml-auto size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" /></span>
         <span className="mt-1 block text-xs leading-5 text-muted-foreground">See what an applicant tracking system reads out of it.</span>
@@ -491,6 +486,7 @@ export default async function TodayPage({
               activeCount={drawerPairs.length}
               withinReach={clearsOnly}
             />
+            <SavedSearchesMenu searches={savedSearches.searches} current={savedSearches.current} stored={savedSearches.stored} />
             {textParams.filter(([k]) => chipKeys.includes(k)).map(([k, v]) => {
               const next = viewFromParams(Object.fromEntries(textParams.filter(([tk]) => tk !== k).concat(pillParams.map((pk) => [pk, '1'] as [string, string]))))
               return (

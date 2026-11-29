@@ -2,6 +2,17 @@
 
 ---
 
+## 🔶 2026-11-30 — paid plan: your test, before any code
+
+Decided in `/plan-ceo-review`: test whether people will pay with a ₹299 founding-member pre-order (Razorpay Payment Link, full refund if the plan never launches), not by building checkout. Only you can do these, in order:
+1. Check Razorpay will onboard you as an individual, and ask an accountant about GST (no registered company yet).
+2. Re-check Vercel's commercial-use terms and move to Pro before sending any paid link.
+3. Set the goal and stop date (example: 5 payers in 60 days).
+4. Send the link to your users; log replies in `docs/LAUNCHES.md`.
+Nothing is live; nothing is built. Review and tasks: `docs/gstack-runs/2026-11-29/07-plan-ceo-review-paid-plan.md`.
+
+---
+
 ## ✅ 2026-11-29 — the Searches menu fix (TASK-321) is LIVE, `dpl_AVkRhZcdzz332tR9pTRfwch5w1Tp`
 
 Deployed at the founder's word. Public pages checked on jobinko.in after deploy. **Yours:** open `/today` signed in on a wide screen, click "Searches" — the menu should sit fully on screen (only checked on the local site). Decide where saved searches go on narrow screens (TASK-330). Push `main` to GitHub and GitLab.
