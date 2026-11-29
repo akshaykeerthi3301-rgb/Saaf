@@ -55,6 +55,7 @@ These were parked on purpose (CEO review decision D12):
 - [ ] Upgrade Sentry, the error-reporting tool, to its next major version. It clears 5 remaining moderate warnings that only affect the build, not the live site.
 
 ## Done recently
+- [x] Instant switching between tabs and pages: under 0.1 s per click on the live site (30 Nov)
 - [x] Jobs feed faster and smaller: first paint 2.1 s → 0.4 s, page 645 KB → 419 KB on the live site (30 Nov)
 - [x] "Check résumé" button in the jobs feed's filter row at every screen size; the duplicate card in the right column removed (TASK-331), live (30 Nov)
 - [x] Résumé reader comparisons are now kept permanently (code live and database update 0056 applied, 30 Nov). See them with `npm run report:shadow`
