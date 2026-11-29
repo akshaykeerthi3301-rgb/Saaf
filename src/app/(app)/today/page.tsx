@@ -495,6 +495,11 @@ export default async function TodayPage({
                 </Link>
               )
             })}
+            {/* The rail's "Check your résumé" card is hidden below 1280 px and replaced by the AI tools when a job is
+                open (TASK-331), so below xl the shortcut rides in this row, as "Hidden jobs" does. */}
+            <Link href="/tools/ats-checker" title="See what an applicant tracking system reads out of your résumé" className={`${pill(false)} xl:hidden`}>
+              <FileSearch className="size-4" aria-hidden="true" />Check résumé
+            </Link>
             {hiddenCount > 0 || showHidden ? (
               <Link href={showHidden ? '/today' : '/today?hidden=1'} className={pill(showHidden)}>
                 <Eye className="size-4" />{showHidden ? 'Back to your feed' : `Hidden jobs · ${hiddenCount}`}
