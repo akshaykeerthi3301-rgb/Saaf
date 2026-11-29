@@ -29,8 +29,12 @@ export const NEW_POSTED_WITHIN_DAYS = 14
  *  time) and took 6.8s to render, against 0.3s for the query that fed it. The
  *  page was slow because of how much of it existed, not because of the
  *  database. 20 a bucket is roughly what a person scans before deciding to
- *  narrow their search instead of scrolling further. */
-export const CARDS_PER_BUCKET = 20
+ *  narrow their search instead of scrolling further.
+ *
+ *  ~~20 a bucket~~ 12 since 2026-11-30 (TASK-339): measured on production, the cards ARE the page — 40 cards at
+ *  4–8 KB each, sent twice (markup + hydration data), made /today 645 KB. 12 a bucket (≤24 cards) keeps the first
+ *  screen full on a phone and a laptop while roughly halving what is downloaded and rendered. */
+export const CARDS_PER_BUCKET = 12
 
 /**
  * How many more a "Show more" click adds. Replaced "Show all" on 2026-09-23:
@@ -38,7 +42,7 @@ export const CARDS_PER_BUCKET = 20
  * a phone to parse at once (docs/QA-AUDIT.md QA-02). Every role is still
  * reachable and the section's full count is still stated above its cards.
  */
-export const SHOW_MORE_STEP = 40
+export const SHOW_MORE_STEP = 24  // ~~40~~ 2026-11-30, with CARDS_PER_BUCKET (TASK-339)
 
 /**
  * The columns a row needs to be arranged — deliberately not the whole
