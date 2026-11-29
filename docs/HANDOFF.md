@@ -2,9 +2,9 @@
 
 ---
 
-## 🔶 2026-11-29 — the Searches menu fix (TASK-321) is merged into `main`, NOT deployed
+## ✅ 2026-11-29 — the Searches menu fix (TASK-321) is LIVE, `dpl_AVkRhZcdzz332tR9pTRfwch5w1Tp`
 
-Checked on the local site only. Goes live with the next deploy.
+Deployed at the founder's word. Public pages checked on jobinko.in after deploy. **Yours:** open `/today` signed in on a wide screen, click "Searches" — the menu should sit fully on screen (only checked on the local site). Decide where saved searches go on narrow screens (TASK-330). Push `main` to GitHub and GitLab.
 
 ---
 
