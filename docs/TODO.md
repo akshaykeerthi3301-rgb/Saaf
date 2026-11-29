@@ -20,7 +20,6 @@ Last updated 2026-11-30. Tick a box when it's done. Detailed engineering records
 - [ ] **Write down the right answers for your test résumés** (job title, employer, years, city for each). Without them nobody can say whether the new reader is better than the old one.
 
 ### Decisions waiting on you
-- [ ] **Where should the "Check your résumé" link go on narrower screens?** (TASK-331) It disappears on anything under 1280 pixels wide, the same problem saved searches had.
 - [ ] **Funding:** the KSUM and Startup India session (plan in `docs/FUNDING-READINESS.md`).
 
 ### Parked: referral outreach (spec `docs/REFERRAL-OUTREACH-SPEC.md`) — only when research and funding are ready
@@ -39,7 +38,6 @@ Last updated 2026-11-30. Tick a box when it's done. Detailed engineering records
 
 ### Small fixes found by the gstack checks
 - [ ] **TASK-329, second half:** once your right answers exist, build the comparison that says which reader is more often right, then switch on.
-- [ ] **TASK-331, résumé-check link:** build it once you've picked a place for it (see above).
 
 ### Paid plan, after you've done the steps above
 - [ ] Draft the pre-order offer, refund promise and goal with you (paid-plan task T3).
@@ -57,6 +55,7 @@ These were parked on purpose (CEO review decision D12):
 - [ ] Upgrade Sentry, the error-reporting tool, to its next major version. It clears 5 remaining moderate warnings that only affect the build, not the live site.
 
 ## Done recently
+- [x] "Check résumé" button in the jobs feed's filter row on phones and tablets (TASK-331), live (30 Nov)
 - [x] Résumé reader comparisons are now kept permanently (code live and database update 0056 applied, 30 Nov). See them with `npm run report:shadow`
 - [x] Search finds whole words, so "product" no longer finds "Production" (TASK-328); landing score shows its reason and the logo is one colour (TASK-327), live (30 Nov)
 - [x] Header logo and job titles big enough to tap on phones (TASK-327), live (30 Nov)
