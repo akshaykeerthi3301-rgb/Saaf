@@ -345,17 +345,13 @@ export default async function TodayPage({
   const pillParams = (Object.keys(pills) as (keyof typeof pills)[]).filter((k) => pills[k])
   const pillQuery = pillParams.map((k) => `&${k}=1`).join('') + textParams.map(([k, v]) => `&${k}=${encodeURIComponent(v)}`).join('')
 
-  /* The right column while browsing — quiet, as in the reference product: who is signed in and the one extra this
-     product has, the résumé check. (It used to carry market statistics, three promises and a coverage table: the
-     founder's verdict was "cluttered".) Saved searches moved to the filter row (TASK-330): this column is hidden
-     below 1280 px and replaced by the AI tools whenever a job is open, so the menu was unreachable for most people. */
+  /* The right column while browsing — quiet, as in the reference product: who is signed in. (It used to carry market
+     statistics, three promises and a coverage table: the founder's verdict was "cluttered".) Saved searches (TASK-330)
+     and the résumé check (TASK-331) moved to the filter row: this column is hidden below 1280 px and replaced by the AI
+     tools whenever a job is open, so anything kept only here is unreachable for most people. */
   const sidebar = (
     <div className="space-y-7">
       <ProfileChip />
-      <Link href="/tools/ats-checker" className="group block rounded-2xl border border-border bg-card p-4 transition hover:-translate-y-0.5 hover:border-foreground/30">
-        <span className="flex items-center gap-2 text-sm font-semibold text-primary"><FileSearch className="size-4" />Check your résumé<ChevronRight className="ml-auto size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" /></span>
-        <span className="mt-1 block text-xs leading-5 text-muted-foreground">See what an applicant tracking system reads out of it.</span>
-      </Link>
     </div>
   )
 
@@ -495,9 +491,9 @@ export default async function TodayPage({
                 </Link>
               )
             })}
-            {/* The rail's "Check your résumé" card is hidden below 1280 px and replaced by the AI tools when a job is
-                open (TASK-331), so below xl the shortcut rides in this row, as "Hidden jobs" does. */}
-            <Link href="/tools/ats-checker" title="See what an applicant tracking system reads out of your résumé" className={`${pill(false)} xl:hidden`}>
+            {/* The résumé check lives in this row at every width (TASK-331): the right rail it used to sit in is hidden
+                below 1280 px and swapped for the AI tools whenever a job is open, as saved searches found (TASK-330). */}
+            <Link href="/tools/ats-checker" title="See what an applicant tracking system reads out of your résumé" className={pill(false)}>
               <FileSearch className="size-4" aria-hidden="true" />Check résumé
             </Link>
             {hiddenCount > 0 || showHidden ? (
