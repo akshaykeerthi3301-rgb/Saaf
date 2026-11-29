@@ -2,6 +2,16 @@
 
 ---
 
+## 🔶 2026-11-30 — TASK-329 code is LIVE (`dpl_2srgqQfLWZfYokozTJLiJdEqxdTk`); database update 0056 is NOT applied
+
+The résumé-reader comparisons now get saved permanently, but only once `supabase/migrations/0056_resume_engine_shadow.sql` is run in the Supabase SQL editor. Until then the save is skipped and nothing breaks. Check afterwards with `npm run report:shadow`.
+
+---
+
+## ⏸ 2026-11-30 — HAPPPY Agent: PARKED by you until research + funding; spec in `docs/REFERRAL-OUTREACH-SPEC.md`
+
+Plan in `docs/happpy-map/00-PLAN.local.md` (gitignored), ROADMAP Phase 22. Needs you: decisions D1–D3 (work-email data, Gmail sending, LinkedIn automation), saving HAPPPY's Terms, and whether to buy the $6.99 trial on spare accounts.
+
 ## ✅ 2026-11-30 — saved searches reachable on every screen (TASK-330) is LIVE, `dpl_7ZvY2HvuEyCDA9VgV8m3GZGmH8GY`
 
 The Searches button now sits in the filter row on the jobs feed at every width, with Undo on delete. **Yours:** open the feed signed in on your phone once and tap Searches; push `main` to GitHub and GitLab.

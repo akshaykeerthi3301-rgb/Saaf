@@ -21,7 +21,7 @@ async function main() {
   if (Number.isFinite(days) && days > 0) q = q.gte('created_at', new Date(Date.now() - days * 86_400_000).toISOString())
   const { data, error } = await q
   if (error) {
-    console.error(/relation|does not exist/i.test(error.message) ? 'Table resume_engine_shadow is missing: apply supabase/migrations/0056_resume_engine_shadow.sql.' : error.message)
+    console.error(/relation|does not exist|schema cache/i.test(error.message) ? 'Table resume_engine_shadow is missing: apply supabase/migrations/0056_resume_engine_shadow.sql.' : error.message)
     process.exit(1)
   }
   const rows = (data ?? []) as unknown as Row[]
