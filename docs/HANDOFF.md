@@ -2,7 +2,7 @@
 
 ---
 
-## 🔶 2026-11-30 — TASK-329 code is LIVE (`dpl_2srgqQfLWZfYokozTJLiJdEqxdTk`); database update 0056 is NOT applied
+## ✅ 2026-11-30 — TASK-329 code is LIVE (`dpl_2srgqQfLWZfYokozTJLiJdEqxdTk`); database update 0056 APPLIED the same day (~~NOT applied~~)
 
 The résumé-reader comparisons now get saved permanently, but only once `supabase/migrations/0056_resume_engine_shadow.sql` is run in the Supabase SQL editor. Until then the save is skipped and nothing breaks. Check afterwards with `npm run report:shadow`.
 
